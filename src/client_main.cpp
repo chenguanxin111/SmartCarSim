@@ -106,8 +106,7 @@ int main(int argc, char** argv) {
             bus->setSimTime(0.0);
             controller->reset();
             std::cout << "[UserController] Reset triggered by simulator (reset_id="
-                      << rmsg.reset_id << ", seed=" << rmsg.seed
-                      << ", map=" << rmsg.map_id << ")\n";
+                      << rmsg.reset_id << ", map=" << rmsg.map_id << ")\n";
         }
 
         nav_msgs::Odometry odom;

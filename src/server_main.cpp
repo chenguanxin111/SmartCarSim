@@ -19,6 +19,7 @@
 #include <filesystem>
 #include <iomanip>
 #include <iostream>
+#include <random>
 #include <string>
 #include <thread>
 
@@ -33,6 +34,7 @@ void onSignal(int) {
 struct CliOptions {
     std::string config_path;
     uint32_t seed = 42;
+    bool has_seed = false;
     int map_id = 3;
     std::string light_override;
     std::string host = "127.0.0.1";
@@ -61,7 +63,10 @@ CliOptions parseArgs(int argc, char** argv) {
             nextVal(opt.config_path);
         } else if (arg == "--seed") {
             std::string v;
-            if (nextVal(v)) opt.seed = static_cast<uint32_t>(std::stoul(v));
+            if (nextVal(v)) {
+                opt.seed = static_cast<uint32_t>(std::stoul(v));
+                opt.has_seed = true;
+            }
         } else if (arg == "--map") {
             std::string v;
             if (nextVal(v)) opt.map_id = std::stoi(v);
@@ -175,6 +180,12 @@ int main(int argc, char** argv) {
     std::signal(SIGTERM, onSignal);
 
     CliOptions opt = parseArgs(argc, argv);
+    if (!opt.has_seed) {
+        std::random_device rd;
+        uint64_t t = static_cast<uint64_t>(std::chrono::steady_clock::now().time_since_epoch().count());
+        opt.seed = static_cast<uint32_t>(rd() ^ (t & 0xFFFFFFFFu) ^ (t >> 32));
+        if (opt.seed == 0) opt.seed = 1u;
+    }
 
     util::PlatformVerifyResult integrity = util::verifyPlatformIntegrity();
     std::cout << "[Platform] Integrity=" << integrity.status
@@ -290,7 +301,6 @@ int main(int argc, char** argv) {
         if (notify_client && server.isClientConnected()) {
             net::SimResetMsg rmsg;
             rmsg.reset_id = ++reset_seq;
-            rmsg.seed = new_seed;
             rmsg.map_id = (new_type == sim::TrackType::REALISTIC_Y) ? 3
                         : ((new_type == sim::TrackType::Y_JUNCTION) ? 2 : 1);
             server.publishSimReset(rmsg);

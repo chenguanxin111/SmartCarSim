@@ -113,8 +113,8 @@ def _decode_odom(payload: bytes) -> Odometry:
     )
 
 
-def _decode_sim_reset(payload: bytes) -> tuple[int, int, int]:
-    return struct.unpack("<III", payload)
+def _decode_sim_reset(payload: bytes) -> tuple[int, int]:
+    return struct.unpack("<II", payload)
 
 
 def _encode_cmd_vel(msg: Twist) -> bytes:
@@ -206,7 +206,7 @@ class _TcpClient:
         self._sock: Optional[socket.socket] = None
         self._send_lock = threading.Lock()
         self._in_cond = threading.Condition()
-        self._resets: deque[tuple[int, int, int]] = deque()
+        self._resets: deque[tuple[int, int]] = deque()
         self._latest_odom: Optional[Odometry] = None
         self._latest_img: Optional[Image] = None
         self._thread: Optional[threading.Thread] = None
@@ -232,7 +232,7 @@ class _TcpClient:
             if not self._resets and self._latest_odom is None and self._latest_img is None:
                 self._in_cond.wait(timeout=timeout_s)
 
-    def pop_reset(self) -> Optional[tuple[int, int, int]]:
+    def pop_reset(self) -> Optional[tuple[int, int]]:
         with self._in_cond:
             if self._resets:
                 return self._resets.popleft()
@@ -378,9 +378,9 @@ def run_controller(controller_cls: Type[ControllerBase], host: str = "127.0.0.1"
                 rst = client.pop_reset()
                 if rst is None:
                     break
-                reset_id, seed, map_id = rst
+                reset_id, map_id = rst
                 controller.reset()
-                print(f"[PythonController] Reset triggered by simulator (reset_id={reset_id}, seed={seed}, map={map_id})")
+                print(f"[PythonController] Reset triggered by simulator (reset_id={reset_id}, map={map_id})")
 
             odom = client.pop_latest_odom()
             if odom is not None:

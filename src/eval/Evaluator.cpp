@@ -89,6 +89,11 @@ void Evaluator::onVoiceAnnounce(const std::string& text,
     }
 
     if (text == "左转" || text == "LEFT" || text == "右转" || text == "RIGHT") {
+        if (arrow_announced_) {
+            std::cout << "[Voice] Arrow \"" << text
+                      << "\" ignored (already locked on first announcement).\n";
+            return;
+        }
         arrow_announced_ = true;
         bool is_left = (text == "左转" || text == "LEFT");
         if (map2) {
@@ -97,7 +102,7 @@ void Evaluator::onVoiceAnnounce(const std::string& text,
         } else {
             arrow_correct_ = true;
         }
-        std::cout << "[Voice] Arrow \"" << text << "\" received (correct="
+        std::cout << "[Voice] Arrow \"" << text << "\" locked (correct="
                   << (arrow_correct_ ? "YES" : "NO") << ")\n";
         return;
     }

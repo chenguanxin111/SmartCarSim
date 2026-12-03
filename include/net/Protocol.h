@@ -37,7 +37,6 @@ struct FrameHeader {
 
 struct SimResetMsg {
     uint32_t reset_id = 0;
-    uint32_t seed = 0;
     uint32_t map_id = 3;
 };
 
@@ -252,16 +251,15 @@ inline bool decodeOdom(const std::vector<uint8_t>& buf, nav_msgs::Odometry& out)
 
 inline std::vector<uint8_t> encodeSimReset(const SimResetMsg& msg) {
     ByteWriter w;
-    w.reserve(12);
+    w.reserve(8);
     w.writeU32(msg.reset_id);
-    w.writeU32(msg.seed);
     w.writeU32(msg.map_id);
     return w.take();
 }
 
 inline bool decodeSimReset(const std::vector<uint8_t>& buf, SimResetMsg& out) {
     ByteReader r(buf.data(), buf.size());
-    return r.readU32(out.reset_id) && r.readU32(out.seed) && r.readU32(out.map_id);
+    return r.readU32(out.reset_id) && r.readU32(out.map_id);
 }
 
 inline std::vector<uint8_t> encodeCmdVel(const geometry_msgs::Twist& cmd) {
