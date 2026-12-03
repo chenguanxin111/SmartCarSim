@@ -1,0 +1,16 @@
+build/
+out/
+.vs/
+snapshots/
+*.exe
+*.dll
+*.pdb
+*.obj
+*.lib
+*.csv
+*.user
+*.suo
+CMakeUserPresets.json
+*草图.png
+__pycache__/
+*.pyc
