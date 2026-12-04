@@ -344,7 +344,8 @@ int main(int argc, char** argv) {
     const std::string win_name = "SmartCarSim 3D - Exam Simulator Server";
     MouseContext mouse_ctx{&visualizer, false, 0, 0};
     if (!opt.headless) {
-        cv::namedWindow(win_name, cv::WINDOW_AUTOSIZE);
+        cv::namedWindow(win_name, cv::WINDOW_NORMAL | cv::WINDOW_KEEPRATIO);
+        cv::resizeWindow(win_name, 1280, 720);
         cv::setMouseCallback(win_name, onMouse, &mouse_ctx);
     }
 
