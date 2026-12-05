@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "root_sha256": "067bfd6e272bc039f88bfb0b0c25275d0225eecf33ae05a541ddc3b7e59952bd",
+  "root_sha256": "8c9cc9c859c60ea8d22c4a984311f09bf0fd5f450fa84f724c77231fb77be23a",
   "files": {
     "CMakeLists.txt": "603e3b1cd89ea8d9b27d7e9a26480d092fdc2d35a137258be8d438495478a75e",
     "include/controller/IController.h": "43bcb67c3e64ec7e8820d0d155503c509bbc9034dfb5f57882ca46b1d1b305cd",
@@ -13,13 +13,13 @@
     "include/sim/CameraRenderer.h": "184f61bde84c8515de7773efaa6f0bb940090e0e20d7dcc6db8e129d3ede312a",
     "include/sim/CarMesh3D.h": "26c08736ffbf6585cf8e984c73e3266330c0b6df2dd71789b6beeaf38f1ab53d",
     "include/sim/JsonLite.h": "6ccf66aa5ae911880fe629f015c9992db25ad0633a4c4c7cf348afce2806ae88",
-    "include/sim/SimConfig.h": "fdccecb8c99944523905f3cb557af36801cdd242faedd7df19078b33c398680d",
+    "include/sim/SimConfig.h": "482db1af264e186b0a191568eeed55b2e79adb94e068e1f6d92922658f8d4b64",
     "include/sim/TrackGenerator.h": "f445c730d9e6004e634f5ad8c1eaab90c7006cb21e982e669b7e4c3db0edf7f1",
     "include/sim/VehicleModel.h": "1b9026281b57e8d0f0f9c23828f575f6b2f0a33933ad91ec65c6dbfa34961102",
     "include/ui/OpenCvVisualizer.h": "d20fb2cbb0b701b0ec6e8fa3a098134f397909d7a9ffec38de2e32348814a693",
     "include/ui/Renderer3D.h": "5c66e313a59bab56d7caff7512492b255fd0a799ed286add5ca8c19b6b6900e4",
     "include/util/Sha256.h": "1605a470346b0ab8361c073d2989084f849a83175721f7e9b37201296a907170",
-    "sim_config.json": "deb67d8e25de69977364385d3b2fdd3e137bea501f431393136a99bc302aaa03",
+    "sim_config.json": "4edbe232a09bff4f1b2b6086200d9a4ac9ad53c1667c259f4c8ca2a7f63d9a79",
     "src/client_main.cpp": "2f1a736ca13843863e9cd57180e4e7a2f54d779c83fc9d8f104ce1433769a29e",
     "src/eval/Evaluator.cpp": "343f2c17f014b304cf192538cf348e8b32d60ab95e67fb328cab0dd91737d014",
     "src/net/TcpTransport.cpp": "dc0818ed4660e775383abe7efa9833940b47be249ef0a3ca21b3cd66eac869f7",

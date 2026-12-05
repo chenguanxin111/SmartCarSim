@@ -41,7 +41,7 @@ struct MotionParams {
     double integration_hz = 100.0;
     double max_vx = 0.5;
     double max_vy = 0.1;
-    double max_wz = 0.6;
+    double max_wz = 0.8;
     double gain_vx = 0.93;
     double gain_wz = 0.85;
     double delay_s = 0.15;
