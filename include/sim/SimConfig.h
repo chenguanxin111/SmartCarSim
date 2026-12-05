@@ -39,7 +39,7 @@ struct MotionParams {
     double control_rate_hz = 10.0;
     double odom_rate_hz = 20.0;
     double integration_hz = 100.0;
-    double max_vx = 0.2;
+    double max_vx = 0.5;
     double max_vy = 0.1;
     double max_wz = 0.6;
     double gain_vx = 0.93;

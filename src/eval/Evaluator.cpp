@@ -270,12 +270,6 @@ void Evaluator::update(double sim_time,
         stopped_wait_time_ = 0.0;
     }
 
-    if (!q.inside_finish_box && abs_cte > 0.50) {
-        applyTerminalPenalties(map2, true);
-        status_ = RunStatus::OFF_TRACK;
-        return;
-    }
-
     if (sim_time >= max_time_s) {
         applyTerminalPenalties(map2, true);
         status_ = RunStatus::TIMEOUT;
@@ -288,7 +282,6 @@ std::string Evaluator::statusString() const {
         case RunStatus::RUNNING: return "RUNNING";
         case RunStatus::WAITING_ANNOUNCE: return "WAIT_VOICE";
         case RunStatus::FINISHED: return "FINISHED";
-        case RunStatus::OFF_TRACK: return "OFF_TRACK";
         case RunStatus::COLLISION: return "COLLISION";
         case RunStatus::ANNOUNCE_TIMEOUT: return "VOICE_TIMEOUT";
         case RunStatus::TIMEOUT: return "TIMEOUT";

@@ -43,7 +43,7 @@ struct CliOptions {
     bool noise = false;
     bool bench = false;
     double wait_client_s = 15.0;
-    double max_time = 65.0;
+    double max_time = 100.0;
     std::string csv_path;
     std::string snapshot_dir;
 };

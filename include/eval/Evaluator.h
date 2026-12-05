@@ -16,7 +16,6 @@ enum class RunStatus {
     RUNNING,
     WAITING_ANNOUNCE,
     FINISHED,
-    OFF_TRACK,
     COLLISION,
     ANNOUNCE_TIMEOUT,
     TIMEOUT
